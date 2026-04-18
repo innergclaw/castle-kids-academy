@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events — Castle Kids Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --purple: #7c3aed;
+            --purple-light: #a78bfa;
+            --purple-soft: #ede9fe;
+            --yellow: #fbbf24;
+            --yellow-light: #fef3c7;
+            --pink: #f472b6;
+            --pink-soft: #fce7f3;
+            --blue: #60a5fa;
+            --blue-soft: #dbeafe;
+            --green: #34d399;
+            --green-soft: #d1fae5;
+            --orange: #fb923c;
+            --orange-soft: #ffedd5;
+            --text: #3b1f7e;
+            --muted: #7c6a9e;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Nunito', -apple-system, sans-serif;
+            background: #fefbff;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Nav */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 14px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            z-index: 100;
+            background: rgba(254, 251, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--purple-soft);
+        }
+
+        .nav a {
+            color: var(--purple);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav a:hover { background: var(--purple-soft); }
+
+        .nav a.nav-active,
+        .nav a.nav-enroll {
+            background: var(--purple);
+            color: #fff;
+        }
+
+        .nav a.nav-enroll:hover { background: #6d28d9; }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background: var(--purple);
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .nav { justify-content: space-between; padding: 12px 20px; }
+            .menu-toggle { display: flex; }
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0; left: 0;
+                width: 100%; height: 100vh;
+                background: rgba(254, 251, 255, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 24px;
+                z-index: 999;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links a { font-size: 1.2rem; }
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--purple);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(124, 58, 237, 0.4);
+            background: #6d28d9;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: #fff;
+            color: var(--purple);
+            padding: 14px 32px;
+            border: 2px solid var(--purple-light);
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .btn-secondary:hover { background: var(--purple-soft); transform: translateY(-2px); }
+
+        /* Hero */
+        .hero {
+            padding: 120px 20px 80px;
+            text-align: center;
+            background: linear-gradient(180deg, #fefbff 0%, var(--green-soft) 100%);
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 16px;
+            line-height: 1.15;
+        }
+
+        .hero h1 span { color: var(--green); }
+
+        .hero .sub {
+            font-size: 1.15rem;
+            color: var(--muted);
+            max-width: 540px;
+            margin: 0 auto;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) { .hero h1 { font-size: 2.2rem; } }
+
+        /* Featured Event */
+        .featured {
+            padding: 80px 20px;
+            text-align: center;
+            background: var(--green-soft);
+        }
+
+        .featured .badge {
+            display: inline-block;
+            background: var(--orange);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .featured h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .quick-details {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .quick-detail {
+            background: #fff;
+            padding: 16px 24px;
+            border-radius: 10px;
+            border: 2px solid var(--green);
+            min-width: 160px;
+        }
+
+        .quick-detail .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .quick-detail .value {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--purple);
+        }
+
+        .featured .desc {
+            max-width: 600px;
+            margin: 0 auto 28px;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .featured .buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Event Details */
+        .event-details {
+            padding: 80px 20px;
+            text-align: center;
+            background: #fefbff;
+        }
+
+        .event-details h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 20px;
+        }
+
+        .event-details .about {
+            max-width: 600px;
+            margin: 0 auto 48px;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .event-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 700px;
+            margin: 0 auto 48px;
+        }
+
+        .detail-card {
+            background: var(--green-soft);
+            border: 2px solid var(--green);
+            border-radius: 12px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .detail-card .icon { font-size: 2rem; margin-bottom: 8px; }
+        .detail-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .reminder-box {
+            background: var(--orange-soft);
+            border: 2px solid var(--orange);
+            border-radius: 12px;
+            padding: 24px 32px;
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        .reminder-box h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            color: var(--orange);
+            margin-bottom: 6px;
+        }
+
+        .reminder-box p {
+            font-weight: 600;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .parent-message {
+            max-width: 650px;
+            margin: 0 auto 48px;
+            text-align: left;
+            background: var(--purple-soft);
+            border-radius: 12px;
+            padding: 32px;
+            border-left: 4px solid var(--purple);
+        }
+
+        .parent-message p {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .parent-message p:last-child { margin-bottom: 0; }
+
+        .parent-message .credit {
+            font-size: 0.8rem;
+            color: var(--purple-light);
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        /* Reserve CTA */
+        .reserve-cta {
+            padding: 80px 20px;
+            text-align: center;
+            background: var(--purple-soft);
+        }
+
+        .reserve-cta h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 24px;
+        }
+
+        /* Upcoming Events */
+        .upcoming {
+            padding: 80px 20px;
+            text-align: center;
+            background: var(--blue-soft);
+        }
+
+        .upcoming h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 40px;
+        }
+
+        .featured-photo {
+            max-width: 700px;
+            margin: 0 auto 48px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid #fff;
+            box-shadow: 0 8px 32px rgba(96, 165, 250, 0.15);
+        }
+
+        .trip-photo {
+            width: 100%;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .featured-photo {
+                margin: 0 16px 32px;
+            }
+        }
+
+        .upcoming-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .upcoming-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 28px 24px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .upcoming-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--blue);
+            box-shadow: 0 8px 24px rgba(96, 165, 250, 0.12);
+        }
+
+        .upcoming-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15rem;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .upcoming-card .card-desc {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .upcoming-card .card-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .upcoming-card .card-meta span {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .upcoming-card .btn-view {
+            display: inline-block;
+            background: var(--blue);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .upcoming-card .btn-view:hover {
+            background: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 30px 20px;
+            text-align: center;
+            background: #fefbff;
+            border-top: 2px solid var(--purple-soft);
+        }
+
+        .footer .credit {
+            font-size: 0.75rem;
+            color: #bbb;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Animations */
+        .animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .animate.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav class="nav">
+        <a href="index.html" style="font-family:'Fredoka',sans-serif;font-size:1.1rem;font-weight:700;">🏰 Castle Kids</a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Summer Camp</a>
+            <a href="events.html" class="nav-active">Events</a>
+            <a href="#upcoming" onclick="closeMenu()">Upcoming</a>
+            <a href="#reserve" class="nav-enroll" onclick="closeMenu()">Reserve Spot</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Events at <span>Castle Kids</span></h1>
+        <p class="sub">Interactive experiences, hands-on learning, and unforgettable moments for your child</p>
+    </section>
+
+    <!-- Featured Event -->
+    <section class="featured" id="featured">
+        <div class="badge">⭐ Featured Event</div>
+        <h2>🌍 Earth Day + Farm Day Experience</h2>
+
+        <div class="quick-details animate">
+            <div class="quick-detail">
+                <div class="label">Date</div>
+                <div class="value">Wednesday, April 22nd</div>
+            </div>
+            <div class="quick-detail">
+                <div class="label">Location</div>
+                <div class="value">Castle Kids Learning Academy</div>
+            </div>
+            <div class="quick-detail">
+                <div class="label">Arrival</div>
+                <div class="value">9:00 AM Sharp</div>
+            </div>
+            <div class="quick-detail">
+                <div class="label">Event Begins</div>
+                <div class="value">10:00 AM</div>
+            </div>
+        </div>
+
+        <p class="desc animate">Celebrate Earth Day with a hands-on farm experience featuring live animals, interactive learning, and outdoor exploration.</p>
+
+        <div class="buttons animate">
+            <a href="#reserve" class="btn-primary">Reserve Spot</a>
+            <a href="#details" class="btn-secondary">View Details</a>
+        </div>
+    </section>
+
+    <!-- Event Details -->
+    <section class="event-details" id="details">
+        <h2 class="animate">About This Event</h2>
+        <p class="about animate">We're bringing the zoo to Castle Kids through a special partnership to give children a real, hands-on experience with animals and nature.</p>
+        <div class="featured-photo animate">
+            <img src="kidstrip.jpg" alt="Kids field trip" class="trip-photo">
+        </div>
+        <div class="event-details-grid animate">
+            <div class="detail-card">
+                <div class="icon">🐑</div>
+                <h3>Petting Zoo Experience</h3>
+            </div>
+            <div class="detail-card">
+                <div class="icon">🤲</div>
+                <h3>Hands-On Animal Interaction</h3>
+            </div>
+            <div class="detail-card">
+                <div class="icon">🌱</div>
+                <h3>Earth Day Themed Learning</h3>
+            </div>
+            <div class="detail-card">
+                <div class="icon">🌳</div>
+                <h3>Outdoor Activities & Exploration</h3>
+            </div>
+        </div>
+
+        <div class="reminder-box animate">
+            <h3>⏰ Important Reminder</h3>
+            <p>All children must arrive by 9:00 AM to fully participate in scheduled activities.</p>
+        </div>
+
+        <div class="parent-message animate">
+            <p>We've partnered with <strong>Backyard Buddies Petting Zoo</strong> to create a meaningful and engaging experience that blends fun, learning, and environmental awareness.</p>
+            <p>This event is designed to give children real-world interaction with animals while building appreciation for nature.</p>
+            <p class="credit">— The Castle Kids Team</p>
+        </div>
+    </section>
+
+    <!-- Reserve CTA -->
+    <section class="reserve-cta" id="reserve">
+        <h2 class="animate">Secure Your Child's Spot</h2>
+        <a href="tel:2158270490" class="btn-primary animate">📞 Reserve Now — (215) 827-0490</a>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="upcoming" id="upcoming">
+        <h2 class="animate">📅 More Events Coming Soon</h2>
+        <div class="upcoming-grid">
+            <div class="upcoming-card animate">
+                <h3>🌿 Spring Garden Day</h3>
+                <p class="card-desc">Plant seeds, learn about growing, and take home your own mini garden.</p>
+                <div class="card-meta">
+                    <span>🗓️ May 2026</span>
+                    <span>⏰ 10:00 AM – 1:00 PM</span>
+                    <span>👶 Ages 3–10</span>
+                </div>
+                <a href="#" class="btn-view">View Event</a>
+            </div>
+            <div class="upcoming-card animate">
+                <h3>🎨 Creative Arts Festival</h3>
+                <p class="card-desc">A full day of painting, crafts, music, and creative expression.</p>
+                <div class="card-meta">
+                    <span>🗓️ June 2026</span>
+                    <span>⏰ 9:00 AM – 3:00 PM</span>
+                    <span>👶 Ages 3–13</span>
+                </div>
+                <a href="#" class="btn-view">View Event</a>
+            </div>
+            <div class="upcoming-card animate">
+                <h3>🔬 Science Explorers Day</h3>
+                <p class="card-desc">Hands-on experiments, STEM challenges, and discovery-based fun.</p>
+                <div class="card-meta">
+                    <span>🗓️ July 2026</span>
+                    <span>⏰ 10:00 AM – 2:00 PM</span>
+                    <span>👶 Ages 5–13</span>
+                </div>
+                <a href="#" class="btn-view">View Event</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="credit">Built with ❤️ by NasGfx</p>
+    </footer>
+
+    <script>
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+        function closeMenu() { document.getElementById('navLinks').classList.remove('active'); }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>

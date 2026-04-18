@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Castle Kids Summer Camp — 9 Weeks of Fun!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple: #7c3aed;
+            --purple-light: #a78bfa;
+            --purple-soft: #ede9fe;
+            --yellow: #fbbf24;
+            --yellow-light: #fef3c7;
+            --pink: #f472b6;
+            --pink-soft: #fce7f3;
+            --blue: #60a5fa;
+            --blue-soft: #dbeafe;
+            --green: #34d399;
+            --green-soft: #d1fae5;
+            --orange: #fb923c;
+            --orange-soft: #ffedd5;
+            --bg: #fefbff;
+            --text: #3b1f7e;
+            --muted: #7c6a9e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 14px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            z-index: 100;
+            background: rgba(254, 251, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--purple-soft);
+        }
+
+        .nav a {
+            color: var(--purple);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav a:hover {
+            background: var(--purple-soft);
+        }
+
+        .nav a.nav-enroll {
+            background: var(--purple);
+            color: #fff;
+        }
+
+        .nav a.nav-enroll:hover {
+            background: #6d28d9;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background: var(--purple);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                justify-content: space-between;
+                padding: 12px 20px;
+            }
+            .menu-toggle { display: flex; }
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0; left: 0;
+                width: 100%; height: 100vh;
+                background: rgba(254, 251, 255, 0.98);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 24px;
+                z-index: 999;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links a { font-size: 1.2rem; }
+        }
+
+        /* Buttons */
+        .btn-primary {
+            display: inline-block;
+            background: var(--purple);
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(124, 58, 237, 0.4);
+            background: #6d28d9;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: #fff;
+            color: var(--purple);
+            padding: 16px 40px;
+            border: 2px solid var(--purple-light);
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .btn-secondary:hover {
+            background: var(--purple-soft);
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(180deg, var(--bg) 0%, var(--yellow-light) 100%);
+        }
+
+        .hero-logo {
+            max-width: 280px;
+            width: 100%;
+            margin: 0 auto 32px;
+            display: block;
+            filter: drop-shadow(0 8px 24px rgba(124, 58, 237, 0.12));
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 16px;
+            line-height: 1.15;
+        }
+
+        .hero h1 span {
+            color: var(--pink);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero-logo { max-width: 200px; }
+        }
+
+        .hero .sub {
+            font-size: 1.2rem;
+            color: var(--muted);
+            max-width: 500px;
+            margin: 0 auto 16px;
+            font-weight: 600;
+        }
+
+        .hero .support {
+            display: inline-block;
+            background: var(--green-soft);
+            color: #065f46;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+            border: 1px solid var(--green);
+        }
+
+        .hero .visual {
+            margin-top: 48px;
+            font-size: 6rem;
+            line-height: 1.2;
+        }
+
+        /* Program Overview */
+        .program-overview {
+            padding: 80px 20px;
+            text-align: center;
+            background: var(--purple-soft);
+            position: relative;
+            z-index: 1;
+        }
+
+        .program-overview h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 20px;
+        }
+
+        .program-overview .content {
+            max-width: 650px;
+            margin: 0 auto 32px;
+            font-size: 1.1rem;
+            color: var(--muted);
+            line-height: 1.7;
+            font-weight: 600;
+        }
+
+        .program-overview .dates-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 0;
+        }
+
+        .date-card {
+            background: #fff;
+            padding: 24px 36px;
+            border-radius: 12px;
+            border: 2px solid var(--purple-light);
+            text-align: center;
+        }
+
+        .date-card .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .date-card .value {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--purple);
+        }
+
+        /* Activities */
+        .activities {
+            padding: 80px 20px;
+            text-align: center;
+            background: var(--blue-soft);
+            position: relative;
+            z-index: 1;
+        }
+
+        .activities h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 40px;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .activity-card {
+            background: #fff;
+            padding: 32px 24px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--blue);
+            box-shadow: 0 8px 24px rgba(96, 165, 250, 0.15);
+        }
+
+        .activity-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .activity-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .activities .highlight {
+            margin-top: 40px;
+            display: inline-block;
+            background: var(--orange);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Location */
+        .location {
+            padding: 80px 20px;
+            text-align: center;
+            background: var(--green-soft);
+            position: relative;
+            z-index: 1;
+        }
+
+        .location h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 30px;
+        }
+
+        .location-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 480px;
+            margin: 0 auto;
+            border: 2px solid var(--green);
+            box-shadow: 0 8px 32px rgba(52, 211, 153, 0.1);
+        }
+
+        .location-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.4rem;
+            color: var(--purple);
+            margin-bottom: 12px;
+        }
+
+        .location-card .address {
+            font-size: 1.05rem;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .location-card .phone {
+            font-size: 1.15rem;
+            color: var(--purple);
+            font-weight: 800;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .location-card .phone a {
+            color: var(--purple);
+            text-decoration: none;
+        }
+
+        .location-card .phone a:hover {
+            text-decoration: underline;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 80px 20px;
+            text-align: center;
+            background: var(--yellow-light);
+            position: relative;
+            z-index: 1;
+        }
+
+        .pricing h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 40px;
+        }
+
+        .pricing-cards {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            max-width: 600px;
+            margin: 0 auto 24px;
+        }
+
+        .pricing-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 36px 32px;
+            border: 2px solid var(--yellow);
+            text-align: center;
+            min-width: 220px;
+        }
+
+        .pricing-card .label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .pricing-card .price {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--purple);
+        }
+
+        .pricing-card .price span {
+            font-size: 0.9rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .pricing .note {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Urgency */
+        .urgency {
+            padding: 80px 20px;
+            text-align: center;
+            background: var(--orange-soft);
+            position: relative;
+            z-index: 1;
+        }
+
+        .urgency h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .urgency .deadline {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 8px;
+        }
+
+        .urgency .deadline-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        .urgency .countdown-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 32px;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--purple), #a855f7, var(--pink));
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .final-cta .subtext {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+        }
+
+        .final-cta .btn-primary {
+            background: #fff;
+            color: var(--purple);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .final-cta .btn-primary:hover {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 30px 20px;
+            text-align: center;
+            background: var(--bg);
+            border-top: 2px solid var(--purple-soft);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer .credit {
+            font-size: 0.75rem;
+            color: #bbb;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Scroll animations */
+        .animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#" style="font-family:'Fredoka',sans-serif;font-size:1.1rem;font-weight:700;">🏰 Castle Kids</a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="#overview" onclick="closeMenu()">Program</a>
+            <a href="#activities" onclick="closeMenu()">Activities</a>
+            <a href="events.html" onclick="closeMenu()">Events</a>
+            <a href="#pricing" onclick="closeMenu()">Pricing</a>
+            <a href="#location" onclick="closeMenu()">Location</a>
+            <a href="#enroll" class="nav-enroll" onclick="closeMenu()">Enroll Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <img src="logo.png" alt="Castle Kids Academy" class="hero-logo">
+        <h1>Castle Kids <span>Summer Camp</span></h1>
+        <p class="sub">9 weeks of fun, learning, and exploration for your child</p>
+        <div class="support">ELRC Accepted ~ Private Pay Welcome</div>
+        <a href="#enroll" class="btn-primary">Enroll Now</a>
+        <div class="visual">☀️ 🏰 🎨 📚 🌈</div>
+    </section>
+
+    <!-- Program Overview -->
+    <section class="program-overview" id="overview">
+        <h2 class="animate">A Summer They'll Never Forget</h2>
+        <p class="content animate">Join us for 9 weeks of engaging activities designed to help children learn, explore, and grow in a fun, safe environment.</p>
+        <div class="dates-row animate">
+            <div class="date-card">
+                <div class="label">Dates</div>
+                <div class="value">June 22 – August 21</div>
+            </div>
+            <div class="date-card">
+                <div class="label">Ages</div>
+                <div class="value">3–13</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities -->
+    <section class="activities" id="activities">
+        <h2 class="animate">What Your Child Will Experience</h2>
+        <div class="activities-grid">
+            <div class="activity-card animate">
+                <div class="activity-icon">📖</div>
+                <h3>Weekly Themed Learning</h3>
+            </div>
+            <div class="activity-card animate">
+                <div class="activity-icon">🚌</div>
+                <h3>Field Trips</h3>
+            </div>
+            <div class="activity-card animate">
+                <div class="activity-icon">🏃</div>
+                <h3>Outdoor Play & Activities</h3>
+            </div>
+            <div class="activity-card animate">
+                <div class="activity-icon">🎨</div>
+                <h3>Hands-On Creativity & Exploration</h3>
+            </div>
+        </div>
+        <div class="highlight animate">⚡ Limited Spots Available</div>
+    </section>
+
+    <!-- Location -->
+    <section class="location" id="location">
+        <h2 class="animate">Where We're Located</h2>
+        <div class="location-card animate">
+            <h3>🏰 Castle Kids</h3>
+            <p class="address">544 W 52nd Street<br>Philadelphia, PA 19131</p>
+            <p class="phone"><a href="tel:2158270490">📞 (215) 827-0490</a></p>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <h2 class="animate">Simple & Affordable Pricing</h2>
+        <div class="pricing-cards animate">
+            <div class="pricing-card">
+                <div class="label">Registration</div>
+                <div class="price">$75 <span>one-time</span></div>
+            </div>
+            <div class="pricing-card">
+                <div class="label">Weekly Rate</div>
+                <div class="price">$275 <span>/ week</span></div>
+            </div>
+        </div>
+        <p class="note animate">Flexible options available ~ ELRC accepted</p>
+    </section>
+
+    <!-- Urgency -->
+    <section class="urgency">
+        <h2 class="animate">Don't Wait — Spots Are Filling Fast!</h2>
+        <div class="animate">
+            <div class="deadline-label">Registration Deadline</div>
+            <div class="deadline">🗓️ June 1st</div>
+        </div>
+        <div class="countdown-badge animate" id="countdown"></div>
+        <br><br>
+        <a href="tel:2158270490" class="btn-primary animate">Secure Your Child's Spot</a>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="enroll">
+        <h2 class="animate">Give Your Child a Summer Full of Growth, Fun, and Memories</h2>
+        <p class="subtext animate">Safe Environment ~ Engaging Learning ~ Real Experiences</p>
+        <a href="tel:2158270490" class="btn-primary animate">Enroll Today</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="credit">Built with ❤️ by NasGfx</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        function closeMenu() {
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        // Countdown to June 1
+        function updateCountdown() {
+            const deadline = new Date('2026-06-01T00:00:00-04:00');
+            const now = new Date();
+            const diff = deadline - now;
+            if (diff <= 0) {
+                document.getElementById('countdown').textContent = 'Registration is now open!';
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('countdown').textContent = `Only ${days} days left to register`;
+        }
+        updateCountdown();
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
